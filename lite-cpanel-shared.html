@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lite cPanel Shared — Multi-Tenant Shared Hosting Control Panel</title>
+  <meta name="description" content="Lite cPanel Shared: isolated multi-tenant Linux shared hosting panel with Hosting Plans, cgroups v2 limits, Kernel &amp; AppArmor Isolation, BIND9 DNS, and Multi-PHP 7.0–8.5.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="Lite cPanel Home">
+        <img src="assets/favicon.png" alt="Lite cPanel Icon" class="brand-mark">
+        <span>Lite <span class="brand-accent">cPanel</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="lite-cpanel.html" class="nav-link">Lite cPanel</a>
+        <a href="lite-cpanel-shared.html" class="nav-link active">Lite cPanel Shared</a>
+        <a href="docs.html" class="nav-link">Docs &amp; Install</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/litecpanel/Lite-cPanel-Shared" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-dark-outline">View Repo</a>
+        <a href="#install" class="btn btn-sm btn-emerald">Install Shared</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill pill-emerald-dark">
+            <span class="pulse-dot pulse-dot-emerald"></span>
+            litecpanel/Lite-cPanel-Shared • Multi-Tenant Edition
+          </span>
+          <h1 class="hero-title">
+            <span class="gradient-text">Lite cPanel Shared</span> — Isolated Multi-Tenant Hosting
+          </h1>
+          <p class="hero-subtitle">
+            Run isolated client hosting accounts with SQLite Hosting Plans, <code>cgroups v2</code> quotas, AppArmor &amp; kernel hardening, authoritative BIND9 DNS, and Multi-PHP 7.0–8.5 on a Hybrid Nginx + Apache stack.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#install" class="btn btn-lg btn-emerald">Quick Install</a>
+            <a href="https://github.com/litecpanel/Lite-cPanel-Shared" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-dark-outline">GitHub Repository</a>
+          </div>
+          <div class="hero-meta">
+            <span>Hybrid Nginx + Apache + PHP-FPM</span>
+            <span>•</span>
+            <span>Ubuntu 24.04+ / Debian 11+ Recommended</span>
+            <span>•</span>
+            <span>GPL-3.0</span>
+          </div>
+        </div>
+
+        <div class="terminal-card" id="install">
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </div>
+            <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 600;">Automated Hybrid Shared Setup</span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-label">Clone &amp; Run Shared Stack Installer</div>
+            <pre class="code-block"><code id="shared-install-cmd"><span class="cmd-prompt">$ </span>git clone https://github.com/litecpanel/Lite-cPanel-Shared.git
+<span class="cmd-prompt">$ </span>cd Lite-cPanel-Shared
+<span class="cmd-prompt">$ </span>chmod +x install.sh &amp;&amp; sudo ./install.sh</code><button type="button" class="copy-btn" data-copy-target="shared-install-cmd">Copy</button></pre>
+            <div class="terminal-notes">
+              <div><strong>Web Stack:</strong> Auto Hybrid (Nginx :80 + Apache :8080)</div>
+              <div><strong>Multi-PHP:</strong> Sury APT repo + pinned metapackages</div>
+              <div><strong>Panel URL:</strong> <code>http://&lt;your-server-ip&gt;:2083</code></div>
+              <div><strong>Admin Role:</strong> Root / unassigned system accounts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tenant Isolation & Hardening -->
+    <section class="section" id="isolation">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-emerald">Defense-in-Depth Architecture</span>
+          <h2 class="section-title">User Account &amp; Process Isolation (<code>/admin/isolation</code>)</h2>
+          <p class="section-subtitle">
+            Designed so one compromised tenant website cannot inspect or interfere with neighboring accounts on the same server.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon emerald">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3>Kernel &amp; Host Hardening</h3>
+            <p>Configures <code>/etc/sysctl.d/99-lite-cpanel-hardening.conf</code> (symlink/hardlink protection, <code>ptrace_scope=2</code>, <code>unprivileged_bpf_disabled=1</code>, <code>apparmor_restrict_unprivileged_userns=1</code>) and <code>/proc</code> <code>hidepid=2</code>.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon emerald">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h3>AppArmor &amp; systemd Sandboxes</h3>
+            <p>Applies AppArmor MAC profiles (<code>lite-cpanel-user-php</code>, <code>lite-cpanel-user-node</code>) and runs per-user PHP-FPM, Next.js, and cron jobs with <code>ProtectHome=tmpfs</code>, <code>ProtectSystem=strict</code>, and <code>NoNewPrivileges=yes</code>.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon emerald">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </div>
+            <h3>Canary Migration &amp; 1-Click Rollback</h3>
+            <p>Includes a read-only readiness audit, per-user vhost snapshot backups, atomic <code>apache2ctl configtest</code> / <code>nginx -t</code> cutover, Pure-FTPd UID remapping, and instant 1-click Revert.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Tenant Plans, DNS & Multi-PHP -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-emerald-dark">Built for Hosting Providers</span>
+          <h2 class="section-title">Plans, Authoritative DNS &amp; Multi-PHP Management</h2>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Hosting Plans &amp; <code>cgroups v2</code> Quotas</h3>
+            <p>Create custom plans enforcing <code>max_domains</code>, <code>max_databases</code>, <code>max_mongodb</code>, <code>max_nextjs</code>, and <code>max_docker</code> alongside <code>user-{uid}.slice</code> limits for <code>cpu_quota_percent</code>, <code>memory_max_mb</code>, <code>tasks_max</code>, and <code>io_weight</code>.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Automated Account Provisioning</h3>
+            <p>Creates the Linux account, provisions the user's primary <code>main_domain</code> virtual host and <code>/home/&lt;user&gt;/public_html</code> web root, initializes DNS, and sets up a jailed SFTP/FTP account.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Authoritative BIND9 DNS Server</h3>
+            <p>Non-recursive BIND9 (<code>recursion no</code>) validated with <code>named-checkzone</code> &amp; <code>named-checkconf</code>. Admin manages global Root Nameservers (<code>NS1</code>–<code>NS4</code> + glue IPs) and opens CSF port 53 in one click.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Per-User DNS Zone Editor</h3>
+            <p>Shared users manage DNS records strictly for their own domains—supporting <code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, <code>TXT</code> (RFC 1035 chunking), <code>NS</code>, <code>SRV</code>, and <code>CAA</code> plus SPF/DMARC/CAA/MX presets.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Multi-PHP Manager (7.0–8.5)</h3>
+            <p>Install, update, and switch PHP 7.0–8.5 per domain or in bulk via isolated Sury APT pinning (<code>packages.sury.org/php</code>), manage 19+ extensions, and edit per-SAPI <code>php.ini</code> directives.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Complete System Cleanup</h3>
+            <p>Protects each tenant's <code>main_domain</code> from accidental standalone deletion. Deleting a user cleans SQLite, PM2/systemd units, Docker stacks, vhosts, SSL, DNS zones, DBs, FTP jails, and <code>/home/&lt;user&gt;</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- File Manager, Passwords & Role Scoping -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-light">Tenant Productivity &amp; Governance</span>
+          <h2 class="section-title">Upgraded File Manager, Password Tools &amp; Role Gating</h2>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Ace Code Editor &amp; Binary Guard</h3>
+            <p>Syntax highlighting for PHP, JS/TS, Python, HTML/Blade, CSS/SCSS, JSON, YAML, SQL, Bash/<code>.env</code>, Nginx, Apache, and Dockerfile—with Find &amp; Replace, dark/light themes, and content-based binary protection.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Copy, Move &amp; Ownership Fixer</h3>
+            <p>Interactive destination folder browser for Copy/Move, Bulk Delete, Zip-Slip/Tar-Slip validated archive extraction, <code>os.path.commonpath</code> traversal safety, and self-service permission presets (<code>755/644</code>, <code>770/660</code>, <code>700/600</code>).</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Password Generator &amp; Self-Service</h3>
+            <p>Built-in <code>window.crypto.getRandomValues</code> strong password generator across Manage Users, FTP, MySQL, MongoDB, and Change Password forms, plus admin reset with optional FTP/SFTP sync.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Strict Admin-Only Controls</h3>
+            <p>Server-wide tools—Multi-PHP installation, PM2 setup, MongoDB/Mongo Express credentials, ModSecurity WAF, CSF Firewall, Backups, Web Terminal (<code>/terminal</code> &amp; WebSocket), Host Docker daemon, and Settings—stay locked to Admin.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Scoped Tenant Apps &amp; Analytics</h3>
+            <p>Shared users get domain-scoped GoAccess traffic analytics, Next.js apps with plan quotas, unprivileged per-user <code>npm install</code>/<code>build</code>, Docker domain proxies (ports <code>9000+</code>), and sandboxed cron timers.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>WordPress &amp; Jailed SFTP</h3>
+            <p>Streaming WordPress installs on custom tenant document roots with isolated ownership, paired with symlinked SFTP chroot jails and Pure-FTPd accounts mapped to each user's UID/GID.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Need Git Push-to-Deploy &amp; Redis Instead?</h2>
+            <p>Explore the single-server Lite cPanel edition for LAMP/LEMP/Hybrid stack choices, Vercel-like Git CI/CD webhooks, and Redis Commander.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="lite-cpanel.html" class="btn btn-lg btn-primary">Explore Lite cPanel</a>
+            <a href="docs.html" class="btn btn-lg btn-dark-outline">Read Full Docs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link" style="margin-bottom: 12px;">
+            <img src="assets/favicon.png" alt="Lite cPanel" class="brand-mark">
+            <span>Lite <span class="brand-accent">cPanel</span></span>
+          </a>
+          <p style="margin: 0; font-size: 0.9rem; max-width: 320px;">
+            Lightweight, open-source Python &amp; Flask web hosting control panels for Linux servers. Licensed under GNU GPL-3.0.
+          </p>
+        </div>
+
+        <div>
+          <h4>Editions</h4>
+          <ul class="footer-links">
+            <li><a href="lite-cpanel.html">Lite cPanel (Single-Server)</a></li>
+            <li><a href="lite-cpanel-shared.html">Lite cPanel Shared</a></li>
+            <li><a href="index.html#compare">Edition Comparison</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Documentation</h4>
+          <ul class="footer-links">
+            <li><a href="docs.html#install">Installation Guide</a></li>
+            <li><a href="docs.html#cicd">Git CI/CD Setup</a></li>
+            <li><a href="docs.html#isolation">User Isolation &amp; cgroups</a></li>
+            <li><a href="docs.html#ports">Ports &amp; Architecture</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Community</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/litecpanel/Lite-cPanel" target="_blank" rel="noopener noreferrer">Lite-cPanel on GitHub</a></li>
+            <li><a href="https://github.com/litecpanel/Lite-cPanel-Shared" target="_blank" rel="noopener noreferrer">Lite-cPanel-Shared on GitHub</a></li>
+            <li><a href="https://github.com/tysonchamp" target="_blank" rel="noopener noreferrer">Author: Tyson</a></li>
+            <li><a href="mailto:tyson.granger181@gmail.com">tyson.granger181@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Lite cPanel Project. Released under GPL-3.0 License.</span>
+        <span>Built for Ubuntu &amp; Debian Linux Servers</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lite cPanel &amp; Lite cPanel Shared — Open-Source Linux Hosting Control Panels</title>
+  <meta name="description" content="Lightweight, open-source Python &amp; Flask web hosting control panels for Linux servers. Choose Lite cPanel for single-server DevOps &amp; Git CI/CD or Lite cPanel Shared for isolated multi-tenant shared hosting.">
+  <meta property="og:title" content="Lite cPanel &amp; Lite cPanel Shared">
+  <meta property="og:description" content="Self-hosted, GPL-3.0 Linux hosting control panels for LAMP/LEMP/Hybrid stacks, Next.js, Docker, Multi-PHP, BIND9 DNS, and isolated multi-tenant hosting.">
+  <meta property="og:image" content="assets/dashboard-screenshot.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="Lite cPanel Home">
+        <img src="assets/favicon.png" alt="Lite cPanel Icon" class="brand-mark">
+        <span>Lite <span class="brand-accent">cPanel</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link active">Overview</a>
+        <a href="lite-cpanel.html" class="nav-link">Lite cPanel</a>
+        <a href="lite-cpanel-shared.html" class="nav-link">Lite cPanel Shared</a>
+        <a href="docs.html" class="nav-link">Docs &amp; Install</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/litecpanel" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-dark-outline">GitHub Org</a>
+        <a href="docs.html#install" class="btn btn-sm btn-primary">Quick Install</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill pill-dark">
+            <span class="pulse-dot"></span>
+            Open-Source GPL-3.0 • Python 3.10+ &amp; Flask 3.x
+          </span>
+          <h1 class="hero-title">
+            Fast, Lightweight <span class="gradient-text">Linux Hosting</span> Control Panels
+          </h1>
+          <p class="hero-subtitle">
+            Deploy a complete LAMP, LEMP, or Hybrid web stack in minutes and manage domains, SSL, databases, Next.js, Docker, and multi-tenant accounts from one clean web interface on port <code>2083</code>.
+          </p>
+          <div class="hero-cta-row">
+            <a href="lite-cpanel.html" class="btn btn-lg btn-primary">Explore Lite cPanel</a>
+            <a href="lite-cpanel-shared.html" class="btn btn-lg btn-dark-outline">Explore Shared Edition</a>
+          </div>
+          <div class="hero-meta">
+            <span>
+              <svg width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Ubuntu 20.04 / 22.04 / 24.04 &amp; Debian 11 / 12
+            </span>
+            <span>
+              <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              PAM Auth, CSF Firewall &amp; ModSecurity WAF
+            </span>
+          </div>
+        </div>
+
+        <div class="terminal-card" aria-label="Quick installation terminal">
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </div>
+            <div class="terminal-tabs" role="tablist">
+              <button type="button" class="terminal-tab active" data-terminal="single">Lite cPanel</button>
+              <button type="button" class="terminal-tab" data-terminal="shared">Lite cPanel Shared</button>
+            </div>
+          </div>
+
+          <div class="terminal-body">
+            <div class="terminal-pane" data-terminal-pane="single">
+              <div class="terminal-label">Single-Server / DevOps &amp; CI/CD Stack</div>
+              <pre class="code-block"><code id="cmd-single"><span class="cmd-comment"># Clone &amp; launch interactive stack installer</span>
+<span class="cmd-prompt">$ </span>git clone https://github.com/litecpanel/Lite-cPanel.git
+<span class="cmd-prompt">$ </span>cd Lite-cPanel
+<span class="cmd-prompt">$ </span>sudo bash install.sh</code><button type="button" class="copy-btn" data-copy-target="cmd-single">Copy</button></pre>
+              <div class="terminal-notes">
+                <div><strong>Stacks:</strong> LAMP, LEMP, or Hybrid</div>
+                <div><strong>Extras:</strong> Git CI/CD, Redis, MongoDB</div>
+                <div><strong>Panel URL:</strong> <code>http://&lt;ip&gt;:2083</code></div>
+                <div><strong>Login:</strong> Linux system account</div>
+              </div>
+            </div>
+
+            <div class="terminal-pane" data-terminal-pane="shared" style="display: none;">
+              <div class="terminal-label">Multi-Tenant Shared Hosting Stack</div>
+              <pre class="code-block"><code id="cmd-shared"><span class="cmd-comment"># Clone &amp; deploy isolated Hybrid hosting stack</span>
+<span class="cmd-prompt">$ </span>git clone https://github.com/litecpanel/Lite-cPanel-Shared.git
+<span class="cmd-prompt">$ </span>cd Lite-cPanel-Shared
+<span class="cmd-prompt">$ </span>chmod +x install.sh &amp;&amp; sudo ./install.sh</code><button type="button" class="copy-btn" data-copy-target="cmd-shared">Copy</button></pre>
+              <div class="terminal-notes">
+                <div><strong>Stack:</strong> Hybrid Nginx + Apache + PHP-FPM</div>
+                <div><strong>Isolation:</strong> cgroups v2, AppArmor, hidepid=2</div>
+                <div><strong>DNS &amp; PHP:</strong> BIND9 + Multi-PHP 7.0–8.5</div>
+                <div><strong>Panel URL:</strong> <code>http://&lt;ip&gt;:2083</code></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Highlights Strip -->
+    <div class="container">
+      <div class="stats-strip">
+        <div class="stat-tile">
+          <div class="stat-value">2 Editions</div>
+          <div class="stat-label">Single-server DevOps &amp; Multi-tenant Shared</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-value">PHP 7.0–8.5</div>
+          <div class="stat-label">Per-domain switching &amp; isolated Sury pins</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-value">Git CI/CD</div>
+          <div class="stat-label">Push-to-deploy Next.js, Docker &amp; Laravel</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-value">GPL-3.0</div>
+          <div class="stat-label">100% open-source with zero license fees</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two Editions Overview -->
+    <section class="section" id="editions">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-light">Two Purpose-Built Editions</span>
+          <h2 class="section-title">Choose the Edition Built for Your Infrastructure</h2>
+          <p class="section-subtitle">
+            Both editions share a fast Python/Flask core, PAM authentication, CSF Firewall, ModSecurity WAF, SSL automation, and real-time monitoring—tailored to two distinct server workflows.
+          </p>
+        </div>
+
+        <div class="editions-grid">
+          <!-- Lite cPanel Card -->
+          <article class="edition-card featured">
+            <div class="edition-header">
+              <div>
+                <span class="pill pill-light">Single-Server &amp; DevOps</span>
+                <h3 class="edition-title">Lite cPanel</h3>
+              </div>
+              <a href="https://github.com/litecpanel/Lite-cPanel" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-light-outline">Repo &rarr;</a>
+            </div>
+            <p class="edition-desc">
+              Ideal for developers, startups, and sysadmins running their own VPS or dedicated servers. Choose LAMP, LEMP, or Hybrid stacks with built-in Git push-to-deploy workflows.
+            </p>
+            <ul class="edition-highlights">
+              <li>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>3 Stack Choices:</strong> Apache LAMP, Nginx LEMP, or Hybrid (Nginx + Apache)</span>
+              </li>
+              <li>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Vercel-like Git CI/CD:</strong> GitHub/GitLab HMAC-SHA256 webhooks, ed25519 SSH deploy keys, PAT auth, and live build log streaming</span>
+              </li>
+              <li>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Redis &amp; MongoDB Managers:</strong> One-click installers plus Redis Commander &amp; Mongo Express web UIs</span>
+              </li>
+              <li>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Docker &amp; Next.js PM2:</strong> Container lifecycle, Compose builds, and NVM-aware PM2 processes</span>
+              </li>
+              <li>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Full Server Toolkit:</strong> WordPress installer, GoAccess analytics, S3/FTP backups, and xterm.js terminal</span>
+              </li>
+            </ul>
+            <div class="edition-footer">
+              <a href="lite-cpanel.html" class="btn btn-primary">Explore Lite cPanel</a>
+              <a href="https://github.com/litecpanel/Lite-cPanel" target="_blank" rel="noopener noreferrer" class="btn btn-light-outline">View on GitHub</a>
+            </div>
+          </article>
+
+          <!-- Lite cPanel Shared Card -->
+          <article class="edition-card shared-accent">
+            <div class="edition-header">
+              <div>
+                <span class="pill pill-emerald">Multi-Tenant Shared Hosting</span>
+                <h3 class="edition-title">Lite cPanel Shared</h3>
+              </div>
+              <a href="https://github.com/litecpanel/Lite-cPanel-Shared" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-light-outline">Repo &rarr;</a>
+            </div>
+            <p class="edition-desc">
+              Engineered for agencies, resellers, and shared hosting providers. Isolates tenant accounts at the kernel, systemd, AppArmor, and cgroups v2 layers while keeping management effortless.
+            </p>
+            <ul class="edition-highlights">
+              <li>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Hosting Plans &amp; RBAC:</strong> SQLite domain/DB/MongoDB/Next.js/Docker quotas plus <code>cgroups v2</code> CPU, RAM, tasks &amp; IO limits</span>
+              </li>
+              <li>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Kernel &amp; Process Isolation:</strong> <code>sysctl</code> hardening, <code>hidepid=2</code>, AppArmor MAC profiles, sandboxed PHP-FPM/Next.js/cron &amp; canary migration</span>
+              </li>
+              <li>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Authoritative BIND9 DNS:</strong> Global Root Nameservers (<code>NS1</code>–<code>NS4</code>) &amp; per-user DNS zone editor with SPF/DMARC/CAA presets</span>
+              </li>
+              <li>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Multi-PHP 7.0–8.5 Manager:</strong> Sury APT pinning, per-domain &amp; bulk PHP switching, 19+ extensions, updater &amp; INI editor</span>
+              </li>
+              <li>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Upgraded File Manager &amp; Passwords:</strong> Ace Code Editor, Copy/Move/Bulk Delete, ownership fixer &amp; crypto password generator</span>
+              </li>
+            </ul>
+            <div class="edition-footer">
+              <a href="lite-cpanel-shared.html" class="btn btn-emerald">Explore Shared Edition</a>
+              <a href="https://github.com/litecpanel/Lite-cPanel-Shared" target="_blank" rel="noopener noreferrer" class="btn btn-light-outline">View on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Screenshot Showcase -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-light">Unified Web Interface</span>
+          <h2 class="section-title">Clean, Fast, and Built for Daily Operations</h2>
+          <p class="section-subtitle">
+            Monitor live CPU, RAM, disk, top processes, and service health at a glance—without wading through bloated enterprise menus.
+          </p>
+        </div>
+
+        <div class="showcase-frame">
+          <div class="showcase-topbar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </div>
+            <div class="showcase-url">https://server.example.com:2083/dashboard</div>
+            <span>Port 2083 • Flask + Gunicorn</span>
+          </div>
+          <img src="assets/dashboard-screenshot.png" alt="Lite cPanel System Dashboard showing CPU, RAM, Disk meters, live processes, and service status controls" class="showcase-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Matrix -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-light">Side-by-Side Comparison</span>
+          <h2 class="section-title">Lite cPanel vs. Lite cPanel Shared</h2>
+          <p class="section-subtitle">
+            See exactly how features and architecture map across both repositories.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Lite cPanel</th>
+                <th>Lite cPanel Shared</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Use Case</strong></td>
+                <td>Single-server / VPS / DevOps</td>
+                <td>Multi-tenant Shared Hosting &amp; Reselling</td>
+              </tr>
+              <tr>
+                <td><strong>Web Stack Options</strong></td>
+                <td><span class="badge-info">LAMP / LEMP / Hybrid</span></td>
+                <td><span class="badge-info">Hybrid (Nginx + Apache + PHP-FPM)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Multi-User RBAC &amp; Hosting Plans</strong></td>
+                <td><span class="badge-muted">Linux System Users</span></td>
+                <td><span class="badge-yes">SQLite Plans + cgroups v2 Quotas</span></td>
+              </tr>
+              <tr>
+                <td><strong>Kernel &amp; Process Isolation</strong></td>
+                <td><span class="badge-muted">Private Group + Jailed SFTP</span></td>
+                <td><span class="badge-yes">AppArmor, hidepid=2, systemd Sandboxes</span></td>
+              </tr>
+              <tr>
+                <td><strong>Git CI/CD &amp; Push-to-Deploy Webhooks</strong></td>
+                <td><span class="badge-yes">Built-in (Next.js, Docker, PHP/Laravel)</span></td>
+                <td><span class="badge-muted">Panel Git Auto-Updater</span></td>
+              </tr>
+              <tr>
+                <td><strong>Multi-PHP Manager (7.0–8.5)</strong></td>
+                <td><span class="badge-muted">Stack Default PHP</span></td>
+                <td><span class="badge-yes">Per-Domain Switching, Updater &amp; INI Editor</span></td>
+              </tr>
+              <tr>
+                <td><strong>Authoritative DNS (BIND9) &amp; Root NS</strong></td>
+                <td><span class="badge-muted">External DNS</span></td>
+                <td><span class="badge-yes">BIND9 Zones + NS1–NS4 + Presets</span></td>
+              </tr>
+              <tr>
+                <td><strong>Redis &amp; Redis Commander</strong></td>
+                <td><span class="badge-yes">1-Click Installer + Web UI</span></td>
+                <td><span class="badge-muted">Not Included</span></td>
+              </tr>
+              <tr>
+                <td><strong>MongoDB 8.x &amp; Mongo Express</strong></td>
+                <td><span class="badge-yes">1-Click Installer + Web UI</span></td>
+                <td><span class="badge-yes">Admin Installer + Plan-Scoped DBs</span></td>
+              </tr>
+              <tr>
+                <td><strong>File Manager</strong></td>
+                <td>Browse, Edit, Upload, Compress &amp; Extract</td>
+                <td>Ace Code Editor, Copy/Move, Bulk Delete &amp; Ownership Fixer</td>
+              </tr>
+              <tr>
+                <td><strong>Next.js (PM2), Docker, WordPress, SSL</strong></td>
+                <td><span class="badge-yes">Full Support</span></td>
+                <td><span class="badge-yes">Tenant-Scoped + Plan Limit Enforcement</span></td>
+              </tr>
+              <tr>
+                <td><strong>Firewall (CSF), ModSecurity WAF, GoAccess, Backups</strong></td>
+                <td><span class="badge-yes">Included</span></td>
+                <td><span class="badge-yes">Admin-Gated + Scoped Analytics</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Feature Explorer -->
+    <section class="section section-dark" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-dark">Platform Capabilities</span>
+          <h2 class="section-title">Everything You Need to Run Production Servers</h2>
+          <p class="section-subtitle">
+            Explore the core modules across web serving, modern runtimes, databases, DNS, and hardening.
+          </p>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="core">Core Hosting &amp; Databases</button>
+          <button type="button" class="tab-btn" data-tab="devops">DevOps, Next.js &amp; Docker</button>
+          <button type="button" class="tab-btn" data-tab="shared">Multi-Tenant &amp; Isolation</button>
+          <button type="button" class="tab-btn" data-tab="security">Security, DNS &amp; Backups</button>
+        </div>
+
+        <div class="tab-panel active" data-tab-panel="core">
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+              </div>
+              <h3>Domain &amp; SSL Manager</h3>
+              <p>Provision Apache/Nginx virtual hosts, toggle sites on/off, inspect live per-domain logs, and issue Snap Certbot Let's Encrypt SSL with DNS pre-checks.</p>
+              <div class="feature-tags"><span class="tag">Both Editions</span><span class="tag">Let's Encrypt</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <h3>MySQL / MariaDB &amp; phpMyAdmin SSO</h3>
+              <p>Create databases and users, switch host access between <code>localhost</code> and <code>%</code>, auto-clean unused users on delete, and sign into phpMyAdmin in one click.</p>
+              <div class="feature-tags"><span class="tag">Both Editions</span><span class="tag">SSO Token</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 3.6 3 8 3s8-1 8-3V7M4 7c0 2 3.6 3 8 3s8-1 8-3M4 7c0-2 3.6-3 8-3s8 1 8 3"/></svg>
+              </div>
+              <h3>MongoDB 8.x &amp; Redis Managers</h3>
+              <p>Install MongoDB 8.x with Mongo Express (both editions) and Redis with Redis Commander (Lite cPanel) directly from the UI with auto-generated credentials.</p>
+              <div class="feature-tags"><span class="tag">MongoDB 8.x</span><span class="tag">Redis</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+              </div>
+              <h3>Browser File Manager</h3>
+              <p>Upload, download, compress (<code>.zip</code>, <code>.tar.gz</code>, <code>.tar.bz2</code>, <code>.tar.xz</code>), and extract archives. Shared Edition adds Ace Code Editor, Copy/Move, Bulk Delete, and ownership fixer.</p>
+              <div class="feature-tags"><span class="tag">Ace Editor</span><span class="tag">Zip-Slip Safe</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+              </div>
+              <h3>WordPress Manager</h3>
+              <p>One-click WordPress provisioning on any domain or subpath with a live streaming progress bar, isolated MySQL credentials in <code>wp-config.php</code>, and clean uninstall.</p>
+              <div class="feature-tags"><span class="tag">Streaming Install</span><span class="tag">Clean Removal</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              </div>
+              <h3>GoAccess Traffic Analytics</h3>
+              <p>Real-time Nginx and Apache access log parsing with per-domain hits, unique visitors, bandwidth usage, and one-click interactive HTML reports.</p>
+              <div class="feature-tags"><span class="tag">Live Parsing</span><span class="tag">HTML Reports</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="devops">
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <h3>Vercel-Like Git CI/CD</h3>
+              <p>Push-to-deploy from GitHub or GitLab with HMAC-SHA256 webhook verification, dedicated <code>ed25519</code> SSH Deploy Keys, PAT support, and preserved <code>.env</code> secrets.</p>
+              <div class="feature-tags"><span class="tag">Lite cPanel</span><span class="tag">Auto-Deploy</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+              <h3>Next.js &amp; PM2 Process Manager</h3>
+              <p>Auto-assign ports (<code>3000+</code>), configure Nginx/Apache reverse proxies, monitor CPU/RAM/uptime, run <code>npm install</code> &amp; <code>npm build</code>, and resurrect processes on boot.</p>
+              <div class="feature-tags"><span class="tag">PM2 + NVM</span><span class="tag">Auto-Port</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              </div>
+              <h3>Docker &amp; Compose Manager</h3>
+              <p>Launch and manage containers, trigger background <code>docker compose up -d --build</code> runs from domain document roots, and map domains to backend ports (<code>9000+</code>).</p>
+              <div class="feature-tags"><span class="tag">Compose Builds</span><span class="tag">Reverse Proxy</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <h3>Web Terminal (xterm.js)</h3>
+              <p>Interactive root shell directly in the browser over WebSockets (<code>flask-sock</code>) with automatic resizing for running <code>htop</code>, <code>nano</code>, and diagnostics.</p>
+              <div class="feature-tags"><span class="tag">Admin Only</span><span class="tag">WebSockets</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </div>
+              <h3>Built-In Panel Updater</h3>
+              <p>Check for updates and pull the latest Lite cPanel improvements directly from GitHub via the Settings UI without manual SSH intervention.</p>
+              <div class="feature-tags"><span class="tag">Git Sync</span><span class="tag">1-Click</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h3>Cron Job Scheduler</h3>
+              <p>Create and inspect scheduled tasks with beginner-friendly schedule dropdowns and 1-click Let's Encrypt auto-renewal setup.</p>
+              <div class="feature-tags"><span class="tag">SSL Renewal</span><span class="tag">Sandboxed (Shared)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="shared">
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon emerald">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <h3>Hosting Plans &amp; RBAC</h3>
+              <p>Define plans with SQLite quotas (<code>max_domains</code>, <code>max_databases</code>, <code>max_mongodb</code>, <code>max_nextjs</code>, <code>max_docker</code>) and enforce <code>cgroups v2</code> CPU, memory, tasks &amp; IO limits.</p>
+              <div class="feature-tags"><span class="tag">Lite cPanel Shared</span><span class="tag">cgroups v2</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon emerald">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <h3>Kernel &amp; AppArmor Hardening</h3>
+              <p>Applies <code>/etc/sysctl.d/99-lite-cpanel-hardening.conf</code>, <code>/proc</code> <code>hidepid=2</code>, and AppArmor MAC profiles (<code>lite-cpanel-user-php</code> &amp; <code>lite-cpanel-user-node</code>).</p>
+              <div class="feature-tags"><span class="tag">AppArmor MAC</span><span class="tag">hidepid=2</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon emerald">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              </div>
+              <h3>Sandboxed Per-User Runtimes</h3>
+              <p>Isolates each user's PHP-FPM pools, Next.js apps, and cron jobs in <code>systemd</code> units with <code>ProtectHome=tmpfs</code>, <code>ProtectSystem=strict</code>, and <code>NoNewPrivileges=yes</code>.</p>
+              <div class="feature-tags"><span class="tag">systemd Slices</span><span class="tag">Canary Rollback</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon emerald">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              </div>
+              <h3>Multi-PHP Manager (7.0–8.5)</h3>
+              <p>Install, update, and switch PHP 7.0–8.5 per domain or in bulk via Sury APT pinning, manage 19+ extensions, and edit per-SAPI <code>php.ini</code> directives cleanly.</p>
+              <div class="feature-tags"><span class="tag">PHP 7.0–8.5</span><span class="tag">INI Editor</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon emerald">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </div>
+              <h3>Complete Tenant Cleanup</h3>
+              <p>Deleting a user removes PM2/systemd units, cgroups slices, Docker containers, vhosts, SSL certs, DNS zones, MySQL &amp; MongoDB databases, FTP jails, and <code>/home/&lt;user&gt;</code>.</p>
+              <div class="feature-tags"><span class="tag">Zero Orphans</span><span class="tag">Main Domain Lock</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon emerald">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+              </div>
+              <h3>Crypto Password Tools</h3>
+              <p>Built-in <code>window.crypto.getRandomValues</code> strong password generator, self-service <code>/account/password</code> page, and admin user reset with optional FTP/SFTP sync.</p>
+              <div class="feature-tags"><span class="tag">Self-Service</span><span class="tag">FTP Sync</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="security">
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+              </div>
+              <h3>Authoritative BIND9 DNS</h3>
+              <p>Run non-recursive BIND9 (<code>named-checkzone</code> validated) with Root Nameserver glue records (<code>NS1</code>–<code>NS4</code>) and per-user DNS zone editors in Shared Edition.</p>
+              <div class="feature-tags"><span class="tag">BIND9</span><span class="tag">SPF / DMARC / CAA</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+              </div>
+              <h3>ModSecurity WAF &amp; CSF Firewall</h3>
+              <p>One-click ModSecurity + OWASP CRS installer with per-domain toggles and audit log filtering, paired with ConfigServer Security &amp; Firewall (CSF) management.</p>
+              <div class="feature-tags"><span class="tag">OWASP CRS</span><span class="tag">CSF</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+              </div>
+              <h3>Automated Local, FTP &amp; S3 Backups</h3>
+              <p>Schedule per-database SQL dumps and domain archives with local retention pruning or remote uploads to FTP servers and S3-compatible object storage.</p>
+              <div class="feature-tags"><span class="tag">S3 Compatible</span><span class="tag">Retention Rules</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
+              </div>
+              <h3>Jailed SFTP &amp; Pure-FTPd</h3>
+              <p>Chroot-jailed SFTP and Pure-FTPd virtual users bound to private groups and web roots, preventing directory traversal outside each user's home.</p>
+              <div class="feature-tags"><span class="tag">Chroot Jail</span><span class="tag">Private Groups</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <h3>Global Dotfile &amp; Autoindex Shield</h3>
+              <p>Automatically blocks public HTTP access to <code>.env</code> and hidden dotfiles while disabling directory indexing across both Nginx and Apache.</p>
+              <div class="feature-tags"><span class="tag">CSRF Protected</span><span class="tag">.env Shield</span></div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <h3>Settings &amp; Live Log Viewer</h3>
+              <p>Edit Apache, Nginx, MariaDB, PHP, FTP, and BIND9 configuration files in-browser with auto-reload, plus tabbed Apache/Nginx/Syslog/MySQL log tailing.</p>
+              <div class="feature-tags"><span class="tag">Panel HTTPS</span><span class="tag">Live Tail</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Edition Advisor -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-light">Quick Picker</span>
+          <h2 class="section-title">Not Sure Which Repository to Clone?</h2>
+          <p class="section-subtitle">Select your primary server scenario to get the exact recommendation.</p>
+        </div>
+
+        <div class="advisor-box">
+          <div class="advisor-options" role="radiogroup" aria-label="Server scenario selector">
+            <button type="button" class="advisor-option active" data-advisor="single-app">
+              <strong>Personal VPS / Single-Admin Server</strong>
+              <span>I manage my own sites, WordPress, Docker, or Node apps and want LAMP, LEMP, or Hybrid.</span>
+            </button>
+            <button type="button" class="advisor-option" data-advisor="shared-host">
+              <strong>Multi-Client / Shared Hosting Provider</strong>
+              <span>I host separate clients with resource limits, isolated processes, and plan quotas.</span>
+            </button>
+            <button type="button" class="advisor-option" data-advisor="cicd-dev">
+              <strong>Git Push-to-Deploy &amp; Redis Workflows</strong>
+              <span>I want GitHub/GitLab webhooks, SSH deploy keys, and Redis Commander out of the box.</span>
+            </button>
+            <button type="button" class="advisor-option" data-advisor="multi-php-dns">
+              <strong>Authoritative BIND9 DNS + Multi-PHP 7.0–8.5</strong>
+              <span>Different client domains need different PHP versions and built-in DNS zone editing.</span>
+            </button>
+          </div>
+
+          <div class="advisor-result">
+            <span class="pill pill-dark" id="advisor-badge">Recommended: Lite cPanel</span>
+            <h3 id="advisor-title">Lite cPanel — Single-Server &amp; DevOps Edition</h3>
+            <p id="advisor-desc">
+              Best when you control the VPS/dedicated server yourself and want LAMP, LEMP, or Hybrid stacks plus Git CI/CD auto-deploys, Redis &amp; Redis Commander, Docker Compose, and Next.js PM2.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="lite-cpanel.html" id="advisor-link" class="btn btn-primary">Explore Lite cPanel</a>
+              <a href="https://github.com/litecpanel/Lite-cPanel" id="advisor-repo" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline">GitHub Repo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-light">FAQ</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>What operating systems are supported?</span>
+              <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer">
+              Both automated installers target <code>apt</code>-based Debian/Ubuntu systems: <strong>Ubuntu 20.04 LTS, 22.04 LTS, and 24.04 LTS</strong> (fully supported), plus <strong>Debian 11 &amp; 12</strong> (mostly compatible). Note that Lite cPanel Shared's README recommends Ubuntu 24.04+ or Debian 11+ for full stack features like <code>cgroups v2</code> isolation. The Flask panel itself runs on any Linux distro with Python 3.10+.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How is authentication handled? Is there a separate admin database?</span>
+              <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer">
+              Lite cPanel uses <strong>PAM authentication</strong> backed by the server's Linux user accounts. In Lite cPanel Shared, any system account not assigned to a shared hosting plan receives Admin privileges, while provisioned tenants are scoped strictly to their assigned domains, databases, and home directories.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Can I install just the panel if I already have Apache/Nginx running?</span>
+              <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer">
+              Yes. Both repositories include a manual Python virtual environment + Gunicorn setup inside <code>cpanel/</code> on port <code>2083</code> so you can run the control panel alongside an existing stack. See the <a href="docs.html#manual" style="color: var(--brand-blue); font-weight: 600;">Manual Setup Guide</a>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Is it safe to enable User Isolation on a live Lite cPanel Shared server?</span>
+              <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-answer">
+              Yes. The <code>/admin/isolation</code> module includes a pre-flight read-only readiness audit, per-user vhost snapshot backups, atomic <code>apache2ctl configtest</code> / <code>nginx -t</code> validation before cutover, canary-first per-user migration, and a 1-click <strong>Revert</strong> back to legacy configs.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to Deploy on Your Linux Server?</h2>
+            <p>Install Lite cPanel or Lite cPanel Shared in minutes with zero per-account licensing fees.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="docs.html#install" class="btn btn-lg btn-primary">Read Install Docs</a>
+            <a href="https://github.com/litecpanel" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-dark-outline">Browse GitHub Org</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link" style="margin-bottom: 12px;">
+            <img src="assets/favicon.png" alt="Lite cPanel" class="brand-mark">
+            <span>Lite <span class="brand-accent">cPanel</span></span>
+          </a>
+          <p style="margin: 0; font-size: 0.9rem; max-width: 320px;">
+            Lightweight, open-source Python &amp; Flask web hosting control panels for Linux servers. Licensed under GNU GPL-3.0.
+          </p>
+        </div>
+
+        <div>
+          <h4>Editions</h4>
+          <ul class="footer-links">
+            <li><a href="lite-cpanel.html">Lite cPanel (Single-Server)</a></li>
+            <li><a href="lite-cpanel-shared.html">Lite cPanel Shared</a></li>
+            <li><a href="index.html#compare">Edition Comparison</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Documentation</h4>
+          <ul class="footer-links">
+            <li><a href="docs.html#install">Installation Guide</a></li>
+            <li><a href="docs.html#cicd">Git CI/CD Setup</a></li>
+            <li><a href="docs.html#isolation">User Isolation &amp; cgroups</a></li>
+            <li><a href="docs.html#ports">Ports &amp; Architecture</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Community</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/litecpanel/Lite-cPanel" target="_blank" rel="noopener noreferrer">Lite-cPanel on GitHub</a></li>
+            <li><a href="https://github.com/litecpanel/Lite-cPanel-Shared" target="_blank" rel="noopener noreferrer">Lite-cPanel-Shared on GitHub</a></li>
+            <li><a href="https://github.com/tysonchamp" target="_blank" rel="noopener noreferrer">Author: Tyson</a></li>
+            <li><a href="mailto:tyson.granger181@gmail.com">tyson.granger181@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Lite cPanel Project. Released under GPL-3.0 License.</span>
+        <span>Built for Ubuntu &amp; Debian Linux Servers</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

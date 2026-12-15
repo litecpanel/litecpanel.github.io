@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation &amp; Install Guide — Lite cPanel &amp; Lite cPanel Shared</title>
+  <meta name="description" content="Official installation, manual Gunicorn setup, Git CI/CD webhooks, BIND9 DNS, Multi-PHP, and User Isolation documentation for Lite cPanel and Lite cPanel Shared.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="Lite cPanel Home">
+        <img src="assets/favicon.png" alt="Lite cPanel Icon" class="brand-mark">
+        <span>Lite <span class="brand-accent">cPanel</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="lite-cpanel.html" class="nav-link">Lite cPanel</a>
+        <a href="lite-cpanel-shared.html" class="nav-link">Lite cPanel Shared</a>
+        <a href="docs.html" class="nav-link active">Docs &amp; Install</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/litecpanel" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-dark-outline">GitHub Org</a>
+        <a href="#install" class="btn btn-sm btn-primary">Install Guide</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <span class="pill pill-dark">Documentation &amp; Deployment Reference</span>
+        <h1 class="hero-title" style="max-width: 780px;">
+          Install, Configure &amp; Secure <span class="gradient-text">Lite cPanel</span>
+        </h1>
+        <p class="hero-subtitle" style="margin-bottom: 0;">
+          Step-by-step commands for automated stack installers, manual Gunicorn deployments, Git CI/CD webhooks, BIND9 DNS, and User Isolation.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container docs-layout">
+        <aside class="docs-sidebar" aria-label="Documentation Sections">
+          <h4>On This Page</h4>
+          <a href="#requirements">OS Support &amp; Requirements</a>
+          <a href="#install">Automated Installation</a>
+          <a href="#manual">Manual Panel Setup</a>
+          <a href="#cicd">Git CI/CD Webhooks</a>
+          <a href="#isolation">User Isolation &amp; cgroups v2</a>
+          <a href="#dns-php">BIND9 DNS &amp; Multi-PHP</a>
+          <a href="#ports">Ports &amp; Security Notes</a>
+        </aside>
+
+        <div class="docs-content">
+          <article class="doc-card" id="requirements">
+            <h2>1. Supported Operating Systems &amp; Requirements</h2>
+            <p>
+              Both automated installers are written for Debian/Ubuntu <code>apt</code>-based servers with <code>root</code> or <code>sudo</code> privileges, Git, and an active internet connection.
+            </p>
+            <div class="table-wrap" style="margin-top: 16px;">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Operating System</th>
+                    <th>Version</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Ubuntu</strong></td>
+                    <td>20.04 LTS (Focal)</td>
+                    <td><span class="badge-yes">Supported (Lite cPanel 20.04+, Shared panel 20.04+)</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ubuntu</strong></td>
+                    <td>22.04 LTS (Jammy)</td>
+                    <td><span class="badge-yes">Fully Supported</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ubuntu</strong></td>
+                    <td>24.04 LTS (Noble)</td>
+                    <td><span class="badge-yes">Fully Supported (Recommended)</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Debian</strong></td>
+                    <td>11 (Bullseye) / 12 (Bookworm)</td>
+                    <td><span class="badge-info">Mostly Compatible</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout">
+              <strong>Note:</strong> The Flask panel itself runs on any Linux distribution with Python 3.10+ (tested through Python 3.13+). For <strong>Lite cPanel Shared</strong> full stack installation, Ubuntu 24.04+ or Debian 11+ is recommended.
+            </div>
+          </article>
+
+          <article class="doc-card" id="install">
+            <h2>2. Automated Stack Installation</h2>
+
+            <h3>Option A — Lite cPanel (Single-Server / DevOps)</h3>
+            <p>Prompts you to choose LAMP (Apache + <code>mod_php</code>), LEMP (Nginx + PHP-FPM), or Hybrid (Nginx + Apache + PHP-FPM), plus optional MongoDB 8.x.</p>
+            <pre class="code-block"><code id="doc-cmd-single">git clone https://github.com/litecpanel/Lite-cPanel.git
+cd Lite-cPanel
+sudo bash install.sh</code><button type="button" class="copy-btn" data-copy-target="doc-cmd-single">Copy</button></pre>
+
+            <h3>Option B — Lite cPanel Shared (Multi-Tenant Hosting)</h3>
+            <p>Automatically configures the Hybrid stack (Nginx on <code>80</code> + Apache on <code>8080</code> + PHP-FPM), Pure-FTPd, GoAccess, CSF Firewall, ModSecurity, Sury Multi-PHP APT pinning, and systemd on port <code>2083</code>.</p>
+            <pre class="code-block"><code id="doc-cmd-shared">git clone https://github.com/litecpanel/Lite-cPanel-Shared.git
+cd Lite-cPanel-Shared
+chmod +x install.sh &amp;&amp; sudo ./install.sh</code><button type="button" class="copy-btn" data-copy-target="doc-cmd-shared">Copy</button></pre>
+
+            <h3>Access the Panel</h3>
+            <p>Once complete, open <code>http://&lt;your-server-ip&gt;:2083</code> in your browser and sign in with your <code>root</code> or Linux SSH system account. In <strong>Lite cPanel Shared</strong>, any Linux account not assigned to a shared hosting plan receives Admin privileges.</p>
+          </article>
+
+          <article class="doc-card" id="manual">
+            <h2>3. Manual Panel Setup (Existing Web Stack)</h2>
+            <p>If your server already runs Apache or Nginx and you only want the Flask control panel:</p>
+            <pre class="code-block"><code id="doc-cmd-manual">cd cpanel
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+# Set a persistent secret key (recommended)
+echo "FLASK_SECRET_KEY=$(openssl rand -hex 32)" &gt; app/.env
+
+# Production server with Gunicorn
+gunicorn --worker-class gthread --threads 10 --timeout 3600 --workers 3 --bind 0.0.0.0:2083 app.cpanel:app</code><button type="button" class="copy-btn" data-copy-target="doc-cmd-manual">Copy</button></pre>
+          </article>
+
+          <article class="doc-card" id="cicd">
+            <h2>4. Git CI/CD Push-to-Deploy (Lite cPanel)</h2>
+            <p>Lite cPanel includes a built-in Git CI/CD engine supporting public repos, private repos via generated <code>ed25519</code> SSH Deploy Keys, and HTTPS Personal Access Tokens (PAT).</p>
+            <ul>
+              <li><strong>Deterministic Sync:</strong> Runs <code>git fetch</code>, forced branch checkout, and <code>git reset --hard origin/&lt;branch&gt;</code> while preserving <code>.env</code>, <code>.env.production</code>, <code>storage/</code>, and <code>public/uploads/</code>.</li>
+              <li><strong>Webhooks:</strong> Copy the Webhook Payload URL and Secret from <strong>CI/CD &rarr; Setup</strong>, then add a <code>application/json</code> push webhook in GitHub or GitLab.</li>
+              <li><strong>Supported Targets:</strong> Next.js (install, build &amp; PM2 reload), Docker (<code>docker compose up -d --build</code>), and PHP/Laravel (<code>composer install</code>, migrations &amp; <code>0660</code>/<code>0770</code> permission alignment).</li>
+            </ul>
+          </article>
+
+          <article class="doc-card" id="isolation">
+            <h2>5. User Account &amp; Process Isolation (Lite cPanel Shared)</h2>
+            <p>Managed from <code>/admin/isolation</code>, the isolation module hardens multi-tenant servers without breaking existing sites:</p>
+            <ul>
+              <li><strong>Kernel &amp; Proc Hardening:</strong> Applies <code>/etc/sysctl.d/99-lite-cpanel-hardening.conf</code> (<code>ptrace_scope=2</code>, symlink/hardlink protection, <code>unprivileged_bpf_disabled=1</code>, <code>apparmor_restrict_unprivileged_userns=1</code>) and mounts <code>/proc</code> with <code>hidepid=2</code> (<code>procview</code> group).</li>
+              <li><strong>Sandboxed systemd Units:</strong> Runs each isolated tenant's PHP-FPM pool, Next.js service, and cron timer under <code>User={username}</code> with <code>ProtectSystem=strict</code>, <code>ProtectHome=tmpfs</code>, <code>PrivateTmp=yes</code>, <code>PrivateDevices=yes</code>, <code>ProtectProc=invisible</code>, <code>NoNewPrivileges=yes</code>, and AppArmor confinement.</li>
+              <li><strong>cgroups v2 Plan Quotas:</strong> Maps <code>cpu_quota_percent</code>, <code>memory_max_mb</code>, <code>tasks_max</code>, and <code>io_weight</code> directly onto <code>user-{uid}.slice</code>.</li>
+              <li><strong>Canary Migration &amp; Rollback:</strong> Runs a pre-flight readiness audit, snapshots per-user vhosts, validates configs with <code>apache2ctl configtest</code> / <code>nginx -t</code>, and provides 1-click rollback.</li>
+            </ul>
+          </article>
+
+          <article class="doc-card" id="dns-php">
+            <h2>6. Authoritative BIND9 DNS &amp; Multi-PHP (Lite cPanel Shared)</h2>
+            <ul>
+              <li><strong>BIND9 Authoritative Server:</strong> Runs with <code>recursion no</code> and validates every zone change via <code>named-checkzone</code> and <code>named-checkconf</code>. Admins configure global <code>NS1</code>–<code>NS4</code> glue IPs and open CSF port 53 in one click; tenants edit <code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, <code>TXT</code>, <code>NS</code>, <code>SRV</code>, and <code>CAA</code> records for their own domains.</li>
+              <li><strong>Multi-PHP (7.0–8.5):</strong> Uses <code>packages.sury.org/php</code> over IPv4-first HTTPS with GPG verification and APT metapackage pinning so installing or upgrading PHP 7.4 never pulls unwanted versions like 8.4/8.5. Includes per-domain &amp; bulk switching, 19+ extensions, and an in-panel <code>php.ini</code> editor.</li>
+            </ul>
+          </article>
+
+          <article class="doc-card" id="ports">
+            <h2>7. Ports &amp; Security Overview</h2>
+            <div class="table-wrap" style="margin-top: 12px;">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Port / Component</th>
+                    <th>Role</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>2083</code> (TCP)</td>
+                    <td>Lite cPanel web control panel (Gunicorn / Flask UI, supports Let's Encrypt HTTPS)</td>
+                  </tr>
+                  <tr>
+                    <td><code>80 / 443</code> (TCP)</td>
+                    <td>Primary HTTP/HTTPS ingress (Nginx in LEMP/Hybrid, Apache in LAMP) + Snap Certbot</td>
+                  </tr>
+                  <tr>
+                    <td><code>8080</code> (TCP)</td>
+                    <td>Internal Apache backend port in Hybrid Nginx + Apache mode</td>
+                  </tr>
+                  <tr>
+                    <td><code>53</code> (TCP/UDP)</td>
+                    <td>Authoritative BIND9 DNS server (Lite cPanel Shared)</td>
+                  </tr>
+                  <tr>
+                    <td><code>3000+</code> / <code>9000+</code></td>
+                    <td>Auto-allocated reverse proxy ports for Next.js (<code>3000+</code>) and Docker apps (<code>9000+</code>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link" style="margin-bottom: 12px;">
+            <img src="assets/favicon.png" alt="Lite cPanel" class="brand-mark">
+            <span>Lite <span class="brand-accent">cPanel</span></span>
+          </a>
+          <p style="margin: 0; font-size: 0.9rem; max-width: 320px;">
+            Lightweight, open-source Python &amp; Flask web hosting control panels for Linux servers. Licensed under GNU GPL-3.0.
+          </p>
+        </div>
+
+        <div>
+          <h4>Editions</h4>
+          <ul class="footer-links">
+            <li><a href="lite-cpanel.html">Lite cPanel (Single-Server)</a></li>
+            <li><a href="lite-cpanel-shared.html">Lite cPanel Shared</a></li>
+            <li><a href="index.html#compare">Edition Comparison</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Documentation</h4>
+          <ul class="footer-links">
+            <li><a href="docs.html#install">Installation Guide</a></li>
+            <li><a href="docs.html#cicd">Git CI/CD Setup</a></li>
+            <li><a href="docs.html#isolation">User Isolation &amp; cgroups</a></li>
+            <li><a href="docs.html#ports">Ports &amp; Architecture</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Community</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/litecpanel/Lite-cPanel" target="_blank" rel="noopener noreferrer">Lite-cPanel on GitHub</a></li>
+            <li><a href="https://github.com/litecpanel/Lite-cPanel-Shared" target="_blank" rel="noopener noreferrer">Lite-cPanel-Shared on GitHub</a></li>
+            <li><a href="https://github.com/tysonchamp" target="_blank" rel="noopener noreferrer">Author: Tyson</a></li>
+            <li><a href="mailto:tyson.granger181@gmail.com">tyson.granger181@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Lite cPanel Project. Released under GPL-3.0 License.</span>
+        <span>Built for Ubuntu &amp; Debian Linux Servers</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
