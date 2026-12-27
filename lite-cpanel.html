@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lite cPanel — Single-Server &amp; DevOps Web Hosting Control Panel</title>
-  <meta name="description" content="Lite cPanel: automated LAMP, LEMP, and Hybrid stack installer with Vercel-like Git CI/CD, Redis, MongoDB, Docker, Next.js PM2, WordPress, CSF, and ModSecurity.">
+  <title>Lite cPanel — Single-Server, Cluster &amp; DevOps Web Hosting Control Panel</title>
+  <meta name="description" content="Lite cPanel: automated LAMP, LEMP, and Hybrid stack installer with Multi-Server Cluster Management, S3 File Manager, Server Migration, Git CI/CD, Redis, MongoDB, Docker, Next.js PM2, and OS APT Updates.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,7 @@
         <a href="lite-cpanel.html" class="nav-link active">Lite cPanel</a>
         <a href="lite-cpanel-shared.html" class="nav-link">Lite cPanel Shared</a>
         <a href="docs.html" class="nav-link">Docs &amp; Install</a>
+        <a href="support.html" class="nav-link">Support</a>
       </nav>
 
       <div class="nav-actions">
@@ -45,13 +46,13 @@
         <div>
           <span class="pill pill-dark">
             <span class="pulse-dot"></span>
-            litecpanel/Lite-cPanel • Single-Server &amp; DevOps
+            litecpanel/Lite-cPanel • Single-Server, Cluster &amp; DevOps
           </span>
           <h1 class="hero-title">
-            <span class="gradient-text">Lite cPanel</span> — Full Stack &amp; Git CI/CD Control Panel
+            <span class="gradient-text">Lite cPanel</span> — Full Stack, Cluster &amp; Git CI/CD Control Panel
           </h1>
           <p class="hero-subtitle">
-            Install LAMP, LEMP, or Hybrid stacks interactively, then ship PHP, WordPress, Next.js, and Docker Compose apps with built-in Git webhooks, Redis, MongoDB, and SSL automation.
+            Install LAMP, LEMP, or Hybrid stacks interactively, manage multi-server SSH clusters and S3 buckets, migrate servers seamlessly, and ship PHP, WordPress, Next.js, and Docker Compose apps with built-in Git webhooks.
           </p>
           <div class="hero-cta-row">
             <a href="#install" class="btn btn-lg btn-primary">Quick Install</a>
@@ -133,11 +134,56 @@
       </div>
     </section>
 
-    <!-- Git CI/CD Spotlight -->
-    <section class="section section-dark" id="cicd">
+    <!-- Cluster, S3 & Migration Spotlight -->
+    <section class="section section-dark" id="cluster">
       <div class="container">
         <div class="section-header">
-          <span class="pill pill-dark">Exclusive to Lite cPanel</span>
+          <span class="pill pill-dark">Fleet, Cloud Storage &amp; Migration</span>
+          <h2 class="section-title">Multi-Server Cluster, S3 File Manager &amp; Server Migration</h2>
+          <p class="section-subtitle">
+            Control multiple Lite cPanel nodes, browse S3-compatible buckets in-panel, and migrate servers end-to-end without manual rsync scripting.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Multi-Server Cluster Manager</h3>
+            <p>Monitor and manage multiple <code>Lite-cPanel</code> nodes over SSH with Fernet-encrypted passwords, custom keys, or shared Ed25519 keys. View live OS/RAM/disk/service health and a Dashboard <strong>Cluster Overview</strong> card with non-blocking refresh.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Remote APT, Reboots &amp; Smart URLs</h3>
+            <p>Inspect live <code>apt -qq list --upgradable</code> counts and security badges per node, run <code>apt update</code> or install all updates remotely, reboot nodes, and launch smart <code>https://</code> (hostname) or <code>http://</code> (IP) panel links.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>S3 Bucket Manager &amp; File Browser</h3>
+            <p>Connect <strong>AWS S3</strong>, <strong>DigitalOcean Spaces</strong>, <strong>Cloudflare R2</strong>, <strong>Wasabi</strong>, <strong>Backblaze B2</strong>, and <strong>MinIO</strong>. Browse buckets at <code>/cluster/s3/&lt;id&gt;</code>, upload, edit text inline, create presigned URLs, toggle ACLs, and sync <code>/var/www</code> or <code>/backup</code>.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Server-to-Server Migration</h3>
+            <p>Use <strong>Direct SSH Transfer</strong> (<code>rsync</code> with <code>tar</code>-over-SSH fallback) or portable <code>.tar.gz</code> <strong>Migration Bundles</strong> with manifest inspection and <code>skip</code>/<code>overwrite</code> conflict handling.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Full Stack Fidelity on Migrate</h3>
+            <p>Transfers <code>/var/www/&lt;domain&gt;</code> (optional <code>node_modules</code>/<code>.next/cache</code> skip), vhosts (IP rewrite &amp; missing PHP-FPM socket remapping), Let's Encrypt SSL, MySQL/MongoDB DBs, FTP, cron, Git CI/CD repos, and CSF lists.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>OS APT Updates &amp; Reboot Control</h3>
+            <p>Stream live <code>apt update</code> and <code>apt upgrade</code> (all, security, or selected packages) with automatic PHP-FPM reloads, reboot-required detection, confirmation-gated reboot modal, and scheduled auto-updates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Git CI/CD Spotlight -->
+    <section class="section section-alt" id="cicd">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-light">Automated Deployments</span>
           <h2 class="section-title">Vercel-Like Git CI/CD &amp; Auto-Deploy</h2>
           <p class="section-subtitle">
             Connect GitHub, GitLab, or custom Git repositories and push to deploy Next.js, Docker Compose, or PHP/Laravel apps automatically.
@@ -162,17 +208,17 @@
 
           <div class="feature-card">
             <h3>Next.js + PM2 Reload</h3>
-            <p>Installs dependencies, builds the production bundle, reloads PM2 automatically, and provides 1-click redeploy buttons directly in the Next.js table.</p>
+            <p>Auto-detects <code>npm</code>/<code>pnpm</code>/<code>yarn</code>, installs dependencies, runs production builds, reloads PM2 automatically, and adds 1-click redeploy buttons in the Next.js table.</p>
           </div>
 
           <div class="feature-card">
             <h3>Docker Compose Builds</h3>
-            <p>Triggers <code>docker compose up -d --build</code> from the domain document root (<code>/var/www/{domain}</code>) and pipes logs to <code>/var/log/docker_compose_{domain}.log</code>.</p>
+            <p>Detects <code>docker compose</code> (V2) or <code>docker-compose</code> (V1), runs <code>up -d --build</code> from <code>/var/www/{domain}</code>, and prunes dangling images cleanly.</p>
           </div>
 
           <div class="feature-card">
             <h3>PHP &amp; Laravel Post-Deploy</h3>
-            <p>Runs custom post-deploy commands like <code>composer install</code>, <code>php artisan migrate</code>, and aligns permissions (<code>0660</code>/<code>0770</code> + <code>g+s</code>) for FTP and <code>www-data</code>.</p>
+            <p>Runs custom post-deploy commands like <code>composer install</code>, <code>php artisan migrate</code>, dynamically reloads PHP-FPM, and aligns <code>0660</code>/<code>0770</code> + <code>g+s</code> permissions.</p>
           </div>
         </div>
       </div>
@@ -188,18 +234,23 @@
 
         <div class="feature-grid">
           <div class="feature-card">
-            <h3>System Dashboard &amp; Services</h3>
-            <p>Real-time CPU, RAM, and disk meters, auto-refreshing top-10 process table with 1/5/15-min load averages, service health badges, and 1-click service restarts.</p>
+            <h3>4-Tab Backup &amp; Restore Manager</h3>
+            <p>Independently toggle MySQL and <code>/var/www</code> scopes, store config outside Git, schedule safe presets, sync over Local, <strong>FTP / FTPS / SFTP</strong>, and S3 (with prefix &amp; retention), and restore from any source or uploaded archive.</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>System Dashboard &amp; Dark/Light UI</h3>
+            <p>Collapsible grouped sidebar with <code>/</code> quick menu search, Light/Dark theme toggle, explicit Logout button, CPU/RAM/Disk meters, Cluster Overview, OS Updates card, and 1-click service restarts.</p>
           </div>
 
           <div class="feature-card">
             <h3>Domain &amp; Smart SSL Manager</h3>
-            <p>Create/enable/disable Apache or Nginx vhosts, auto-detect which webserver serves port 80 for Snap Certbot, pre-verify <code>www</code> DNS, and tail domain logs.</p>
+            <p>Verify port <code>443</code> vhost SSL accurately (<code>is_vhost_ssl_configured</code>), reuse/reinstall Let's Encrypt certs cleanly without wasting rate limits, merge <code>*-le-ssl.conf</code> cleanly, and tail domain logs.</p>
           </div>
 
           <div class="feature-card">
             <h3>MySQL / MariaDB &amp; phpMyAdmin</h3>
-            <p>Create databases with dedicated users, safely auto-drop unused users, toggle <code>localhost</code> vs <code>%</code> remote access, and launch phpMyAdmin via SSO tokens.</p>
+            <p>Create databases with dedicated users, safely auto-drop unused users, toggle <code>localhost</code> vs <code>%</code> remote access (escaped safely for PyMySQL), and launch phpMyAdmin via SSO tokens.</p>
           </div>
 
           <div class="feature-card">
@@ -213,18 +264,13 @@
           </div>
 
           <div class="feature-card">
-            <h3>Docker &amp; Reverse Proxying</h3>
-            <p>Manage containers, run custom images with port/env mappings, auto-provision <code>/var/www/{domain}</code> roots, and proxy domains to container ports.</p>
-          </div>
-
-          <div class="feature-card">
-            <h3>Next.js &amp; PM2 Process Manager</h3>
-            <p>Graphical PM2 dashboard with NVM path awareness, live CPU/RAM/uptime stats, Start/Stop/Restart/Delete controls, and stdout/stderr log modals.</p>
+            <h3>Docker &amp; Next.js PM2</h3>
+            <p>Manage Docker containers, Compose builds, and domain reverse proxies, alongside graphical PM2 monitoring with NVM path awareness and automatic boot resurrection.</p>
           </div>
 
           <div class="feature-card">
             <h3>File Manager &amp; Pure-FTPd</h3>
-            <p>Full filesystem browser with in-browser code/config editing, multi-file upload, <code>.zip</code>/<code>.tar.*</code> compress &amp; extract, plus jailed SFTP/Pure-FTPd accounts.</p>
+            <p>Copy, Move, Bulk Delete (symlink-safe), content-based text detection, multi-file upload, <code>.zip</code> (Python <code>zipfile</code> fallback) / <code>.tar.*</code> compress &amp; extract, plus jailed SFTP/Pure-FTPd accounts.</p>
           </div>
 
           <div class="feature-card">
@@ -238,8 +284,8 @@
           </div>
 
           <div class="feature-card">
-            <h3>Web Terminal, Cron &amp; Backups</h3>
-            <p>Interactive xterm.js root shell over WebSockets, dropdown Cron scheduler with 1-click SSL renewal, and automated Local/FTP/S3 backups.</p>
+            <h3>Web Terminal, Cron &amp; Passwords</h3>
+            <p>Interactive xterm.js root shell over WebSockets, dropdown Cron scheduler with 1-click SSL renewal, and system password management at <code>/account/password</code>.</p>
           </div>
 
           <div class="feature-card">
@@ -255,7 +301,7 @@
         <div class="cta-banner">
           <div>
             <h2>Hosting Multiple Independent Clients Instead?</h2>
-            <p>Check out Lite cPanel Shared for Hosting Plans, cgroups v2 limits, Kernel &amp; AppArmor Isolation, BIND9 DNS, and Multi-PHP 7.0–8.5.</p>
+            <p>Check out Lite cPanel Shared for Hosting Plans, cgroups v2 &amp; kernel disk/inode quotas, AppArmor Isolation, BIND9 DNS, Multi-PHP 7.0–8.5, and White-Label Branding.</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 12px;">
             <a href="lite-cpanel-shared.html" class="btn btn-lg btn-emerald">Explore Lite cPanel Shared</a>
@@ -293,17 +339,17 @@
           <ul class="footer-links">
             <li><a href="docs.html#install">Installation Guide</a></li>
             <li><a href="docs.html#cicd">Git CI/CD Setup</a></li>
-            <li><a href="docs.html#isolation">User Isolation &amp; cgroups</a></li>
+            <li><a href="docs.html#cluster-migration">Cluster, S3 &amp; Migration</a></li>
             <li><a href="docs.html#ports">Ports &amp; Architecture</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>Community</h4>
+          <h4>Community &amp; Support</h4>
           <ul class="footer-links">
+            <li><a href="support.html">Support &amp; Donations</a></li>
             <li><a href="https://github.com/litecpanel/Lite-cPanel" target="_blank" rel="noopener noreferrer">Lite-cPanel on GitHub</a></li>
             <li><a href="https://github.com/litecpanel/Lite-cPanel-Shared" target="_blank" rel="noopener noreferrer">Lite-cPanel-Shared on GitHub</a></li>
-            <li><a href="https://github.com/tysonchamp" target="_blank" rel="noopener noreferrer">Author: Tyson</a></li>
             <li><a href="mailto:tyson.granger181@gmail.com">tyson.granger181@gmail.com</a></li>
           </ul>
         </div>
@@ -319,4 +365,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-
