@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Documentation &amp; Install Guide — Lite cPanel &amp; Lite cPanel Shared</title>
-  <meta name="description" content="Official installation, manual Gunicorn setup, Git CI/CD webhooks, BIND9 DNS, Multi-PHP, and User Isolation documentation for Lite cPanel and Lite cPanel Shared.">
+  <meta name="description" content="Official installation, one-line curl setup, manual Gunicorn setup, Cluster &amp; S3, Server Migration, Git CI/CD webhooks, BIND9 DNS, Multi-PHP, Quotas, Fail2ban, and User Isolation docs.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,7 @@
         <a href="lite-cpanel.html" class="nav-link">Lite cPanel</a>
         <a href="lite-cpanel-shared.html" class="nav-link">Lite cPanel Shared</a>
         <a href="docs.html" class="nav-link active">Docs &amp; Install</a>
+        <a href="support.html" class="nav-link">Support</a>
       </nav>
 
       <div class="nav-actions">
@@ -47,7 +48,7 @@
           Install, Configure &amp; Secure <span class="gradient-text">Lite cPanel</span>
         </h1>
         <p class="hero-subtitle" style="margin-bottom: 0;">
-          Step-by-step commands for automated stack installers, manual Gunicorn deployments, Git CI/CD webhooks, BIND9 DNS, and User Isolation.
+          Step-by-step commands for automated installers, one-line curl bootstrap, Cluster &amp; Migration, Git CI/CD, BIND9 DNS, Quotas, Fail2ban, and User Isolation.
         </p>
       </div>
     </section>
@@ -59,9 +60,11 @@
           <a href="#requirements">OS Support &amp; Requirements</a>
           <a href="#install">Automated Installation</a>
           <a href="#manual">Manual Panel Setup</a>
+          <a href="#cluster-migration">Cluster, S3 &amp; Migration</a>
           <a href="#cicd">Git CI/CD Webhooks</a>
-          <a href="#isolation">User Isolation &amp; cgroups v2</a>
+          <a href="#isolation">User Isolation &amp; Quotas</a>
           <a href="#dns-php">BIND9 DNS &amp; Multi-PHP</a>
+          <a href="#operations">Backups, APT &amp; Security</a>
           <a href="#ports">Ports &amp; Security Notes</a>
         </aside>
 
@@ -84,7 +87,7 @@
                   <tr>
                     <td><strong>Ubuntu</strong></td>
                     <td>20.04 LTS (Focal)</td>
-                    <td><span class="badge-yes">Supported (Lite cPanel 20.04+, Shared panel 20.04+)</span></td>
+                    <td><span class="badge-yes">Fully Supported</span></td>
                   </tr>
                   <tr>
                     <td><strong>Ubuntu</strong></td>
@@ -97,6 +100,11 @@
                     <td><span class="badge-yes">Fully Supported (Recommended)</span></td>
                   </tr>
                   <tr>
+                    <td><strong>Ubuntu</strong></td>
+                    <td>26.04 LTS (Resolute)</td>
+                    <td><span class="badge-yes">Supported in Shared (Python 3.14 Ready)</span></td>
+                  </tr>
+                  <tr>
                     <td><strong>Debian</strong></td>
                     <td>11 (Bullseye) / 12 (Bookworm)</td>
                     <td><span class="badge-info">Mostly Compatible</span></td>
@@ -105,21 +113,24 @@
               </table>
             </div>
             <div class="callout">
-              <strong>Note:</strong> The Flask panel itself runs on any Linux distribution with Python 3.10+ (tested through Python 3.13+). For <strong>Lite cPanel Shared</strong> full stack installation, Ubuntu 24.04+ or Debian 11+ is recommended.
+              <strong>Note:</strong> The Flask panel itself runs on any Linux distribution with Python 3.10+ (tested through Python 3.13/3.14). For <strong>Lite cPanel Shared</strong> full stack installation, Ubuntu 24.04+ or Debian 11+ is recommended.
             </div>
           </article>
 
           <article class="doc-card" id="install">
             <h2>2. Automated Stack Installation</h2>
 
-            <h3>Option A — Lite cPanel (Single-Server / DevOps)</h3>
+            <h3>Option A — Lite cPanel (Single-Server, Cluster &amp; DevOps)</h3>
             <p>Prompts you to choose LAMP (Apache + <code>mod_php</code>), LEMP (Nginx + PHP-FPM), or Hybrid (Nginx + Apache + PHP-FPM), plus optional MongoDB 8.x.</p>
             <pre class="code-block"><code id="doc-cmd-single">git clone https://github.com/litecpanel/Lite-cPanel.git
 cd Lite-cPanel
 sudo bash install.sh</code><button type="button" class="copy-btn" data-copy-target="doc-cmd-single">Copy</button></pre>
 
-            <h3>Option B — Lite cPanel Shared (Multi-Tenant Hosting)</h3>
-            <p>Automatically configures the Hybrid stack (Nginx on <code>80</code> + Apache on <code>8080</code> + PHP-FPM), Pure-FTPd, GoAccess, CSF Firewall, ModSecurity, Sury Multi-PHP APT pinning, and systemd on port <code>2083</code>.</p>
+            <h3>Option B — Lite cPanel Shared (One-Line <code>curl</code> Quick Install)</h3>
+            <p>Run as <code>root</code> to auto-install <code>git</code> and <code>ca-certificates</code>, clone into <code>/opt/Lite-cPanel-Shared</code>, and configure the Hybrid Nginx + Apache + PHP-FPM stack, BIND9 DNS, Sury Multi-PHP pinning, CSF, and systemd on port <code>2083</code>:</p>
+            <pre class="code-block"><code id="doc-cmd-shared-curl">curl -fsSL https://raw.githubusercontent.com/litecpanel/Lite-cPanel-Shared/main/setup.sh | bash</code><button type="button" class="copy-btn" data-copy-target="doc-cmd-shared-curl">Copy</button></pre>
+
+            <h3>Option C — Lite cPanel Shared (Manual Clone)</h3>
             <pre class="code-block"><code id="doc-cmd-shared">git clone https://github.com/litecpanel/Lite-cPanel-Shared.git
 cd Lite-cPanel-Shared
 chmod +x install.sh &amp;&amp; sudo ./install.sh</code><button type="button" class="copy-btn" data-copy-target="doc-cmd-shared">Copy</button></pre>
@@ -143,37 +154,57 @@ echo "FLASK_SECRET_KEY=$(openssl rand -hex 32)" &gt; app/.env
 gunicorn --worker-class gthread --threads 10 --timeout 3600 --workers 3 --bind 0.0.0.0:2083 app.cpanel:app</code><button type="button" class="copy-btn" data-copy-target="doc-cmd-manual">Copy</button></pre>
           </article>
 
+          <article class="doc-card" id="cluster-migration">
+            <h2>4. Multi-Server Cluster, S3 Browser &amp; Server Migration</h2>
+            <ul>
+              <li><strong>Cluster Management:</strong> Connect multiple Lite cPanel nodes over SSH using Fernet-encrypted passwords, custom keys, or the shared Ed25519 key. Monitor live OS/RAM/disk/services, inspect remote <code>apt -qq list --upgradable</code> updates, trigger remote APT upgrades/reboots, and open smart <code>https://</code> (hostname) or <code>http://</code> (IP) panel URLs.</li>
+              <li><strong>Object Storage / S3 File Manager (Lite cPanel):</strong> Manage AWS S3, DigitalOcean Spaces, Cloudflare R2, Wasabi, Backblaze B2, and MinIO buckets at <code>/cluster/s3/&lt;storage_id&gt;</code> with inline text editing, presigned URLs, ACL toggles, and safe <code>/var/www</code> &amp; <code>/backup</code> sync.</li>
+              <li><strong>Server-to-Server Migration:</strong> Transfer via direct SSH (<code>rsync</code> with <code>tar</code>-over-SSH fallback) or portable <code>.tar.gz</code> bundles. Migrates sites, vhosts (with IP rewrite &amp; missing PHP-FPM socket remapping), SSL certs, MySQL/MongoDB DBs, Pure-FTPd accounts, cron jobs, Git CI/CD repos, and (in Shared) hosting plans, shadow hashes, BIND9 DNS zones with IP rewriting, and user isolation.</li>
+            </ul>
+          </article>
+
           <article class="doc-card" id="cicd">
-            <h2>4. Git CI/CD Push-to-Deploy (Lite cPanel)</h2>
-            <p>Lite cPanel includes a built-in Git CI/CD engine supporting public repos, private repos via generated <code>ed25519</code> SSH Deploy Keys, and HTTPS Personal Access Tokens (PAT).</p>
+            <h2>5. Git CI/CD Push-to-Deploy (Both Editions)</h2>
+            <p>Both editions include a Git CI/CD engine supporting public repos, private repos via generated <code>ed25519</code> SSH Deploy Keys, and HTTPS Personal Access Tokens (PAT):</p>
             <ul>
               <li><strong>Deterministic Sync:</strong> Runs <code>git fetch</code>, forced branch checkout, and <code>git reset --hard origin/&lt;branch&gt;</code> while preserving <code>.env</code>, <code>.env.production</code>, <code>storage/</code>, and <code>public/uploads/</code>.</li>
-              <li><strong>Webhooks:</strong> Copy the Webhook Payload URL and Secret from <strong>CI/CD &rarr; Setup</strong>, then add a <code>application/json</code> push webhook in GitHub or GitLab.</li>
-              <li><strong>Supported Targets:</strong> Next.js (install, build &amp; PM2 reload), Docker (<code>docker compose up -d --build</code>), and PHP/Laravel (<code>composer install</code>, migrations &amp; <code>0660</code>/<code>0770</code> permission alignment).</li>
+              <li><strong>Webhooks:</strong> Copy the Payload URL (<code>POST /api/webhook/&lt;token&gt;</code>) and Secret from <strong>CI/CD &rarr; Setup</strong>, then add an <code>application/json</code> push webhook in GitHub or GitLab.</li>
+              <li><strong>Supported Targets:</strong> Next.js (<code>npm</code>/<code>pnpm</code>/<code>yarn</code> build &amp; PM2 / <code>lite-nextjs-*</code> reload), Docker (<code>docker compose up -d --build</code>), and PHP/Laravel (<code>composer install</code>, migrations &amp; <code>0660</code>/<code>0770</code> permission alignment).</li>
+              <li><strong>Shared Tenant Isolation:</strong> In Lite cPanel Shared, tenant repos are strictly confined inside <code>/home/&lt;user&gt;/public_html</code> and execute under the owner's UID/GID.</li>
             </ul>
           </article>
 
           <article class="doc-card" id="isolation">
-            <h2>5. User Account &amp; Process Isolation (Lite cPanel Shared)</h2>
-            <p>Managed from <code>/admin/isolation</code>, the isolation module hardens multi-tenant servers without breaking existing sites:</p>
+            <h2>6. User Isolation, Quotas &amp; Account Suspend (Lite cPanel Shared)</h2>
             <ul>
-              <li><strong>Kernel &amp; Proc Hardening:</strong> Applies <code>/etc/sysctl.d/99-lite-cpanel-hardening.conf</code> (<code>ptrace_scope=2</code>, symlink/hardlink protection, <code>unprivileged_bpf_disabled=1</code>, <code>apparmor_restrict_unprivileged_userns=1</code>) and mounts <code>/proc</code> with <code>hidepid=2</code> (<code>procview</code> group).</li>
-              <li><strong>Sandboxed systemd Units:</strong> Runs each isolated tenant's PHP-FPM pool, Next.js service, and cron timer under <code>User={username}</code> with <code>ProtectSystem=strict</code>, <code>ProtectHome=tmpfs</code>, <code>PrivateTmp=yes</code>, <code>PrivateDevices=yes</code>, <code>ProtectProc=invisible</code>, <code>NoNewPrivileges=yes</code>, and AppArmor confinement.</li>
-              <li><strong>cgroups v2 Plan Quotas:</strong> Maps <code>cpu_quota_percent</code>, <code>memory_max_mb</code>, <code>tasks_max</code>, and <code>io_weight</code> directly onto <code>user-{uid}.slice</code>.</li>
-              <li><strong>Canary Migration &amp; Rollback:</strong> Runs a pre-flight readiness audit, snapshots per-user vhosts, validates configs with <code>apache2ctl configtest</code> / <code>nginx -t</code>, and provides 1-click rollback.</li>
+              <li><strong>Kernel &amp; Proc Hardening (<code>/admin/isolation</code>):</strong> Applies <code>/etc/sysctl.d/99-lite-cpanel-hardening.conf</code>, <code>/proc</code> <code>hidepid=2</code> (<code>procview</code> group), and AppArmor MAC profiles (<code>lite-cpanel-user-php</code>, <code>lite-cpanel-user-node</code>).</li>
+              <li><strong>Sandboxed systemd Units:</strong> Runs each isolated tenant's PHP-FPM pool (with <code>/run/lite-php/&lt;user&gt;</code> runtime dirs and per-unit restart/repair), Next.js service, and cron timer under <code>User={username}</code> with <code>ProtectSystem=strict</code>, <code>ProtectHome=tmpfs</code>, and <code>NoNewPrivileges=yes</code>.</li>
+              <li><strong>cgroups v2 &amp; Kernel Disk/Inode Quotas (<code>/admin/quotas</code>):</strong> Maps CPU/RAM/tasks/IO onto <code>user-{uid}.slice</code> and offers 1-click <strong>Setup Kernel Quotas</strong> (<code>quotacheck</code>/<code>quotaon</code>, <code>fstab</code> backup &amp; rollback) applying plan <code>disk_soft_mb</code>/<code>hard_mb</code> and <code>inode</code> caps via <code>setquota</code>/<code>xfs_quota</code>.</li>
+              <li><strong>Account Suspend &amp; Web Rules (<code>/domains/rules</code>):</strong> Non-destructive Account Suspend/Unsuspend blocks panel &amp; FTP logins and serves a <code>503</code> notice while preserving files/DBs. Per-domain rules manage 301/302 redirects, custom error pages, hotlink protection, <code>.htpasswd</code>, and <code>503</code> Maintenance Mode (exempting <code>/.well-known/acme-challenge/</code> for AutoSSL).</li>
             </ul>
           </article>
 
           <article class="doc-card" id="dns-php">
-            <h2>6. Authoritative BIND9 DNS &amp; Multi-PHP (Lite cPanel Shared)</h2>
+            <h2>7. BIND9 DNS, Multi-PHP &amp; MySQL Diagnostics (Lite cPanel Shared)</h2>
             <ul>
-              <li><strong>BIND9 Authoritative Server:</strong> Runs with <code>recursion no</code> and validates every zone change via <code>named-checkzone</code> and <code>named-checkconf</code>. Admins configure global <code>NS1</code>–<code>NS4</code> glue IPs and open CSF port 53 in one click; tenants edit <code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, <code>TXT</code>, <code>NS</code>, <code>SRV</code>, and <code>CAA</code> records for their own domains.</li>
-              <li><strong>Multi-PHP (7.0–8.5):</strong> Uses <code>packages.sury.org/php</code> over IPv4-first HTTPS with GPG verification and APT metapackage pinning so installing or upgrading PHP 7.4 never pulls unwanted versions like 8.4/8.5. Includes per-domain &amp; bulk switching, 19+ extensions, and an in-panel <code>php.ini</code> editor.</li>
+              <li><strong>BIND9 Authoritative Server:</strong> Runs with <code>recursion no</code> and validates every zone change via <code>named-checkzone</code> and <code>named-checkconf</code>. Admins configure global <code>NS1</code>–<code>NS4</code> glue IPs and open CSF port 53 in one click; tenants edit <code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, <code>TXT</code>, <code>NS</code>, <code>SRV</code>, and <code>CAA</code> records.</li>
+              <li><strong>Multi-PHP (7.0–8.5) &amp; Slow Logs:</strong> Uses <code>packages.sury.org/php</code> over IPv4-first HTTPS with isolated APT metapackage pinning, per-domain &amp; bulk switching, 19+ extensions, per-SAPI <code>php.ini</code> editing, and per-user/global PHP-FPM slow logs (<code>/php?tab=slowlog</code>).</li>
+              <li><strong>MySQL Live, Slow Digest &amp; 1 GB+ Import:</strong> Monitor <code>SHOW FULL PROCESSLIST</code> &amp; kill queries (<code>/databases/live</code>), split MariaDB slow logs per DB (<code>/databases/slow-logs</code>), fingerprint slow queries &amp; optimize/repair tables (<code>/databases/maintenance</code>), and stream up-to-1 GB uploads or multi-GB server files directly into <code>mysql</code>/<code>mariadb</code>.</li>
+            </ul>
+          </article>
+
+          <article class="doc-card" id="operations">
+            <h2>8. 4-Tab Backups, OS APT Updates, Login Security &amp; Live Logs</h2>
+            <ul>
+              <li><strong>Backup &amp; Restore:</strong> Persistent config outside Git (<code>/var/lib/lite-cpanel/backup_config.json</code>), independent MySQL and files scope toggles, safe cron presets, Local + <strong>FTP / FTPS / SFTP</strong> + S3 storage, background restore (with pre-restore safety snapshots), plus tenant <code>/my-backups</code> in Shared Edition.</li>
+              <li><strong>OS Updates (<code>/server-updates</code>):</strong> Streaming non-interactive APT upgrades, automatic PHP-FPM reload, reboot-required detection + gated reboot modal, and scheduled auto-updates with Telegram Bot API &amp; SMTP alerts in Shared.</li>
+              <li><strong>Brute-Force Guard &amp; Fail2ban (<code>/admin/security</code>):</strong> Login audit DB, auto-bans synced across all CSF ports, IP/CIDR allowlist with anti-lockout checks, and 1-click Fail2ban install/sync (Shared Edition).</li>
+              <li><strong>Observability &amp; Branding (Shared):</strong> Uptime &amp; TLS SSL expiry monitor (<code>/admin/monitors</code>), real-time NDJSON log tailing (<code>/admin/logs</code>), and White-Label Branding (<code>/admin/branding</code>).</li>
             </ul>
           </article>
 
           <article class="doc-card" id="ports">
-            <h2>7. Ports &amp; Security Overview</h2>
+            <h2>9. Ports &amp; Security Overview</h2>
             <div class="table-wrap" style="margin-top: 12px;">
               <table class="compare-table">
                 <thead>
@@ -238,18 +269,18 @@ gunicorn --worker-class gthread --threads 10 --timeout 3600 --workers 3 --bind 0
           <h4>Documentation</h4>
           <ul class="footer-links">
             <li><a href="docs.html#install">Installation Guide</a></li>
+            <li><a href="docs.html#cluster-migration">Cluster, S3 &amp; Migration</a></li>
             <li><a href="docs.html#cicd">Git CI/CD Setup</a></li>
-            <li><a href="docs.html#isolation">User Isolation &amp; cgroups</a></li>
-            <li><a href="docs.html#ports">Ports &amp; Architecture</a></li>
+            <li><a href="docs.html#isolation">User Isolation &amp; Quotas</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>Community</h4>
+          <h4>Community &amp; Support</h4>
           <ul class="footer-links">
+            <li><a href="support.html">Support &amp; Donations</a></li>
             <li><a href="https://github.com/litecpanel/Lite-cPanel" target="_blank" rel="noopener noreferrer">Lite-cPanel on GitHub</a></li>
             <li><a href="https://github.com/litecpanel/Lite-cPanel-Shared" target="_blank" rel="noopener noreferrer">Lite-cPanel-Shared on GitHub</a></li>
-            <li><a href="https://github.com/tysonchamp" target="_blank" rel="noopener noreferrer">Author: Tyson</a></li>
             <li><a href="mailto:tyson.granger181@gmail.com">tyson.granger181@gmail.com</a></li>
           </ul>
         </div>
@@ -265,4 +296,3 @@ gunicorn --worker-class gthread --threads 10 --timeout 3600 --workers 3 --bind 0
   <script src="app.js"></script>
 </body>
 </html>
-
